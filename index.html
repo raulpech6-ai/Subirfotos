@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Recuerdos de Mis XV</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #d7ecc8 0%, #bfe0aa 100%);
+            color: #3a4a21;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .container {
+            position: relative;
+            background: #fffffc;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 26px;
+            padding: 42px 20px 28px;
+            box-shadow: 0 14px 32px rgba(75, 97, 39, 0.2);
+            text-align: center;
+            border: 2.5px solid #c5a059;
+            outline: 3.5px solid #ffffff;
+            outline-offset: -7px;
+        }
+
+        .corner {
+            position: absolute;
+            font-size: 20px;
+            line-height: 1;
+            user-select: none;
+        }
+        .c-tl { top: 14px; left: 16px; }
+        .c-tr { top: 14px; right: 16px; }
+        .c-bl { bottom: 14px; left: 16px; }
+        .c-br { bottom: 14px; right: 16px; }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(38px, 10vw, 48px);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 4px;
+            color: #9c7a38;
+            padding: 0 10px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 6px auto 16px;
+            color: #c5a059;
+            font-size: 15px;
+        }
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1.5px;
+            width: 55px;
+            background: #c5a059;
+        }
+
+        .date-hearts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .heart-pill {
+            background: #ffffff;
+            border: 1.5px solid #c5a059;
+            color: #4b6127;
+            font-family: 'Great Vibes', cursive;
+            font-size: 24px;
+            font-weight: 600;
+            padding: 5px 13px;
+            border-radius: 20px;
+            box-shadow: 0 3px 8px rgba(197, 160, 89, 0.15);
+        }
+
+        p.subtitle {
+            font-size: 13.5px;
+            color: #5c703c;
+            margin-bottom: 24px;
+            line-height: 1.55;
+            padding: 0 6px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 50px;
+            padding: 14px 16px;
+            margin-bottom: 13px;
+            border-radius: 14px;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s ease;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-drive {
+            background: linear-gradient(135deg, #5e7834 0%, #4b6127 100%);
+            color: #ffffff;
+            border: 1.5px solid #e2c275;
+            box-shadow: 0 6px 16px rgba(75, 97, 39, 0.28);
+        }
+
+        .btn-social {
+            background: #ffffff;
+            color: #4b6127;
+            border: 1.5px solid #c5a059;
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.16);
+        }
+
+        .hashtag-box {
+            margin-top: 20px;
+            padding: 16px 14px;
+            background: #f5faef;
+            border: 1.5px dashed #c5a059;
+            border-radius: 16px;
+        }
+
+        .hashtag-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5e7834;
+            margin-bottom: 4px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .hashtag-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(28px, 8vw, 34px);
+            font-weight: 400;
+            color: #9c7a38;
+            margin-bottom: 12px;
+            display: block;
+            word-break: break-word;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #c5a059 0%, #9c7a38 100%);
+            color: #ffffff;
+            border: none;
+            min-height: 44px;
+            padding: 10px 18px;
+            font-size: 13.5px;
+            margin-bottom: 0;
+            border-radius: 10px;
+        }
+
+        .btn-copy.copied {
+            background: #4b6127;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #7c8f5e;
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                padding: 36px 16px 24px;
+            }
+            .btn {
+                font-size: 13.5px;
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="corner c-tl">🌿🤍</span>
+        <span class="corner c-tr">🦋✨</span>
+        <span class="corner c-bl">🪷✨</span>
+        <span class="corner c-br">🤍🌿</span>
+
+        <h1>Recuerdos de Mis XV</h1>
+        
+        <div class="divider">❦</div>
+
+        <div class="date-hearts">
+            <span class="heart-pill">18</span>
+            <span class="heart-pill">12</span>
+            <span class="heart-pill">2026</span>
+        </div>
+
+        <p class="subtitle">Ayúdanos a guardar los mejores recuerdos de esta noche mágica. Sube tus fotos y videos o compártelos en redes ✨</p>
+
+        <a href="https://photos.app.goo.gl/h1xQ7Uk41tVPrAuA8" target="_blank" class="btn btn-drive">
+            ☁️ Subir fotos al álbum compartido
+        </a>
+
+        <a href="https://www.facebook.com/david.pechku" target="_blank" class="btn btn-social">
+            📘 Compartir en Facebook
+        </a>
+
+        <a href="https://www.instagram.com/la_peque_cami/?hl=es" target="_blank" class="btn btn-social">
+            👑 Etiquetar en Instagram
+        </a>
+
+        <div class="hashtag-box">
+            <span class="hashtag-label">Usa nuestro hashtag oficial</span>
+            <span class="hashtag-text" id="hashtagValue">#FiestaDeCamila2026</span>
+            <button class="btn btn-copy" id="copyBtn" onclick="copiarHashtag()">
+                ✨ Copiar Hashtag
+            </button>
+        </div>
+
+        <footer>
+            ¡Gracias por acompañarnos en este cuento! 🪷✨
+        </footer>
+    </div>
+
+    <script>
+        function copiarHashtag() {
+            const hashtag = document.getElementById("hashtagValue").innerText;
+            const btn = document.getElementById("copyBtn");
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(hashtag).then(function() {
+                    mostrarCopiado(btn);
+                }).catch(function() {
+                    copiarRespaldo(hashtag, btn);
+                });
+            } else {
+                copiarRespaldo(hashtag, btn);
+            }
+        }
+
+        function copiarRespaldo(texto, btn) {
+            const area = document.createElement("textarea");
+            area.value = texto;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+            try {
+                document.execCommand("copy");
+                mostrarCopiado(btn);
+            } catch (err) {
+                alert("Copia este hashtag: " + texto);
+            }
+            document.body.removeChild(area);
+        }
+
+        function mostrarCopiado(btn) {
+            btn.innerHTML = "✅ ¡Hashtag copiado!";
+            btn.classList.add("copied");
+            setTimeout(function() {
+                btn.innerHTML = "✨ Copiar Hashtag";
+                btn.classList.remove("copied");
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
